@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">PhytoScan</string>
+    <string name="app_subtitle">Laboratorium Patologi Daun Berbasis AI</string>
+    <string name="auth_headline">Deteksi Penyakit Tanaman dari Foto Daun</string>
+    <string name="auth_description">Ambil atau unggah foto daun tanaman Anda. Model machine learning akan menganalisis gejala visual, tingkat keparahan, dan langkah penanganannya.</string>
+    <string name="sign_in_with_google">Masuk dengan Google</string>
+    <string name="sign_out">Keluar Akun</string>
+
+    <string name="nav_scan">Pindai</string>
+    <string name="nav_history">Riwayat</string>
+    <string name="nav_guide">Panduan</string>
+
+    <string name="scan_hero_title">Analisis Kesehatan Daun</string>
+    <string name="scan_hero_subtitle">Gunakan kamera atau pilih foto daun yang jelas untuk diagnosis instan</string>
+    <string name="action_take_photo">Ambil Foto</string>
+    <string name="action_pick_gallery">Pilih Galeri</string>
+    <string name="action_scan_another">Pindai Daun Lain</string>
+    <string name="action_retry">Coba Lagi</string>
+
+    <string name="analyzing_title">Menganalisis Jaringan Daun…</string>
+    <string name="analyzing_subtitle">Model AI sedang memeriksa pola bercak, warna klorofil, dan gejala patogen</string>
+
+    <string name="camera_permission_title">Izin Kamera Diperlukan</string>
+    <string name="camera_permission_rationale">PhytoScan memerlukan akses kamera untuk memotret daun tanaman secara langsung. Anda juga tetap dapat memilih foto dari galeri.</string>
+    <string name="camera_permission_open_settings">Izinkan Kamera</string>
+
+    <string name="history_title">Riwayat Diagnosis</string>
+    <string name="history_empty_title">Belum Ada Pindaian Daun</string>
+    <string name="history_empty_subtitle">Mulai pindai foto daun tanaman pertama Anda untuk memantau kesehatan kebun secara berkala.</string>
+
+    <string name="guide_title">Panduan Lapangan</string>
+    <string name="notes_placeholder">Tambahkan catatan lokasi kebun atau perkembangan tanaman…</string>
+    <string name="save_notes">Simpan Catatan</string>
+    <string name="delete_record">Hapus Riwayat</string>
+</resources>

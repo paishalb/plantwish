@@ -1,0 +1,6 @@
+{
+  "name": "PhytoScan",
+  "description": "Aplikasi deteksi penyakit tanaman melalui foto daun menggunakan model machine learning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

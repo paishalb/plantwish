@@ -1,0 +1,89 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidStringList(val, maxItems) {
+      return val is list &&
+             val.size() <= maxItems &&
+             (val.size() == 0 || (val[0] is string && val[0].size() <= 300));
+    }
+
+    function isValidDiagnosis(data) {
+      return data.userId is string &&
+             data.userId == request.auth.uid &&
+             data.plantName is string && data.plantName.size() >= 1 && data.plantName.size() <= 120 &&
+             data.diseaseName is string && data.diseaseName.size() >= 1 && data.diseaseName.size() <= 150 &&
+             (!('scientificName' in data) || (data.scientificName is string && data.scientificName.size() <= 120)) &&
+             data.healthStatus in ['HEALTHY', 'DISEASED', 'UNCERTAIN'] &&
+             data.severity in ['NONE', 'LOW', 'MODERATE', 'HIGH', 'CRITICAL'] &&
+             data.confidencePercent is int && data.confidencePercent >= 0 && data.confidencePercent <= 100 &&
+             data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 1000 &&
+             isValidStringList(data.symptoms, 10) &&
+             isValidStringList(data.treatments, 10) &&
+             isValidStringList(data.preventions, 10) &&
+             (!('userNotes' in data) || (data.userNotes is string && data.userNotes.size() <= 500)) &&
+             (!('localPhotoName' in data) || (data.localPhotoName is string && data.localPhotoName.size() <= 120));
+    }
+
+    match /users/{userId}/diagnoses/{diagnosisId} {
+      allow get: if isOwner(userId) && isValidId(diagnosisId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(diagnosisId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'plantName', 'diseaseName', 'healthStatus',
+                         'severity', 'confidencePercent', 'summary',
+                         'symptoms', 'treatments', 'preventions',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'plantName', 'diseaseName', 'scientificName',
+                         'healthStatus', 'severity', 'confidencePercent', 'summary',
+                         'symptoms', 'treatments', 'preventions',
+                         'userNotes', 'localPhotoName', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       isValidDiagnosis(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(diagnosisId) &&
+                       isValidDiagnosis(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['userNotes', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(diagnosisId);
+    }
+  }
+}

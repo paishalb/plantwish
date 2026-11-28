@@ -1,0 +1,97 @@
+{
+  "entities": {
+    "PlantDiagnosis": {
+      "title": "PlantDiagnosis",
+      "description": "Hasil deteksi penyakit tanaman dari foto daun menggunakan model machine learning.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID pengguna Firebase Auth pemilik catatan diagnosis."
+        },
+        "plantName": {
+          "type": "string",
+          "description": "Nama tanaman yang terdeteksi dari foto daun."
+        },
+        "diseaseName": {
+          "type": "string",
+          "description": "Nama penyakit atau status sehat tanaman."
+        },
+        "scientificName": {
+          "type": "string",
+          "description": "Nama ilmiah patogen atau tanaman (opsional)."
+        },
+        "healthStatus": {
+          "type": "string",
+          "enum": ["HEALTHY", "DISEASED", "UNCERTAIN"],
+          "description": "Status kesehatan tanaman."
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["NONE", "LOW", "MODERATE", "HIGH", "CRITICAL"],
+          "description": "Tingkat keparahan infeksi pada daun."
+        },
+        "confidencePercent": {
+          "type": "integer",
+          "description": "Tingkat keyakinan model ML (0-100)."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Ringkasan hasil analisis patologi daun."
+        },
+        "symptoms": {
+          "type": "array",
+          "description": "Daftar gejala visual yang terlihat pada daun."
+        },
+        "treatments": {
+          "type": "array",
+          "description": "Langkah penanganan yang direkomendasikan."
+        },
+        "preventions": {
+          "type": "array",
+          "description": "Langkah pencegahan jangka panjang."
+        },
+        "userNotes": {
+          "type": "string",
+          "description": "Catatan lapangan pribadi dari pengguna (opsional)."
+        },
+        "localPhotoName": {
+          "type": "string",
+          "description": "Nama file foto daun lokal di perangkat (opsional)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembuatan dokumen (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan dokumen terakhir (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "plantName",
+        "diseaseName",
+        "healthStatus",
+        "severity",
+        "confidencePercent",
+        "summary",
+        "symptoms",
+        "treatments",
+        "preventions",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/diagnoses/{diagnosisId}": {
+      "schema": {
+        "$ref": "#/entities/PlantDiagnosis"
+      },
+      "description": "Riwayat diagnosis penyakit daun tanaman milik masing-masing pengguna."
+    }
+  }
+}
